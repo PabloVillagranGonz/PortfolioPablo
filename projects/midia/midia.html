@@ -97,7 +97,7 @@
     <!-- HERO -->
     <section class="pd-hero" aria-labelledby="midia-title">
       <div class="pd-hero-text">
-        <p class="pd-eyebrow">Nov 2026 · En solitario · En uso diario</p>
+        <p class="pd-eyebrow">Nov – Dic 2026 · En solitario · En uso diario</p>
         <h1 id="midia-title">Mi Día</h1>
         <p class="pd-tagline">App de rutina diaria con planificación dominical: en cada momento, qué toca ahora y qué viene después.</p>
         <ul class="skill-chips" aria-label="Tecnologías">
@@ -116,14 +116,14 @@
         <p class="pd-demo-note">Cuenta de demostración: <code>demo@example.com</code> · <code>midia-demo-2026</code>. También con el botón «Probar la demo» del inicio de sesión; los datos vuelven a los de ejemplo cada noche.</p>
       </div>
       <div class="pd-hero-media">
-        <img src="../../assets/img/midia/portada.webp" alt="Mi Día — Vistas Semana, Hoy y Rutina base en tres móviles" fetchpriority="high" width="2400" height="1200">
+        <img src="../../assets/img/midia/portada.webp" alt="Mi Día — Vistas Semana, Hoy y Rutina en tres móviles" fetchpriority="high" width="2400" height="1200">
       </div>
     </section>
 
     <!-- FICHA RÁPIDA -->
     <dl class="pd-facts">
       <div><dt>Rol</dt><dd>Full-stack, en solitario</dd></div>
-      <div><dt>Periodo</dt><dd>Nov 2026</dd></div>
+      <div><dt>Periodo</dt><dd>Nov – Dic 2026</dd></div>
       <div><dt>Tipo</dt><dd>PWA instalable · iOS y Android</dd></div>
       <div><dt>Código</dt><dd>Público en GitHub</dd></div>
     </dl>
@@ -134,7 +134,7 @@
         <p>
           <strong>Mi Día</strong> organiza el día en bloques a partir de una <strong>rutina base</strong> por día de la
           semana. Cada domingo se planifica la semana siguiente y, durante el día, la vista <strong>Hoy</strong> muestra la
-          actividad en curso con su cuenta atrás, la siguiente y el progreso de las tareas.
+          actividad en curso con lo que le queda, la siguiente y el progreso de las tareas.
         </p>
         <p>
           Está escrita en <strong>TypeScript</strong> con <strong>Expo y React Native</strong>, así que el mismo código compila
@@ -148,7 +148,7 @@
         <div class="pd-features">
           <article class="pd-feature">
             <h3>Ahora y después</h3>
-            <p>Actividad en curso con cuenta atrás, la siguiente y el progreso del día. Los huecos aparecen solos como «Tiempo libre».</p>
+            <p>Actividad en curso con lo que le queda, la siguiente y el progreso del día y de la semana. Los huecos aparecen solos como «Tiempo libre».</p>
           </article>
           <article class="pd-feature">
             <h3>Rutina y planificación dominical</h3>
@@ -157,6 +157,14 @@
           <article class="pd-feature">
             <h3>Eventos puntuales</h3>
             <p>Un ensayo o una cita recorta, parte o sustituye lo que pise de la rutina, y se puede restaurar el día con un toque.</p>
+          </article>
+          <article class="pd-feature">
+            <h3>Arrastrar para reordenar</h3>
+            <p>Se mantiene pulsada una tarea y se mueve dentro del día o de la rutina: las horas se recalculan solas y lo fijo no se toca.</p>
+          </article>
+          <article class="pd-feature">
+            <h3>La semana de un vistazo</h3>
+            <p>Tareas hechas por día, eventos a la vista y horas hechas y previstas de cada categoría.</p>
           </article>
           <article class="pd-feature">
             <h3>Google Calendar</h3>
@@ -177,7 +185,7 @@
         <h2 id="arquitectura-title">Cómo está hecha</h2>
         <ul class="pd-list">
           <li><strong>Capas claras:</strong> pantallas con Expo Router, una única capa de datos (mock o Supabase) y un dominio de funciones puras.</li>
-          <li><strong>Lógica de negocio testeada:</strong> solapes, actividades que cruzan medianoche, recorte por eventos, huecos, progreso y semanas, con más de 120 tests de Jest.</li>
+          <li><strong>Lógica de negocio testeada:</strong> solapes, actividades que cruzan medianoche, recorte por eventos, reordenación, huecos, progreso y semanas, con más de 140 tests de Jest.</li>
           <li><strong>Base de datos segura:</strong> PostgreSQL con Row Level Security en todas las tablas, migraciones versionadas y tests SQL ejecutados sobre PGlite.</li>
           <li><strong>Servidor sin servidor:</strong> Edge Functions para Web Push, Google Calendar y administración, orquestadas con <code>pg_cron</code>.</li>
           <li><strong>Hora local siempre:</strong> horas como <code>time</code> + <code>date</code> en Europe/Madrid, formato 24 h y semanas de lunes a domingo.</li>
@@ -190,16 +198,17 @@
           <li>Llevar una app de React Native a la web como PWA, con variantes <code>.web.tsx</code> donde la plataforma lo exige.</li>
           <li>Web Push en iOS: service worker, claves VAPID y envío programado desde el servidor.</li>
           <li>Integrar una API externa (Google Calendar) con OAuth, webhooks y sincronización incremental.</li>
-          <li>Separar la lógica de negocio de la interfaz para poder probarla a fondo.</li>
+          <li>Arrastrar y soltar en Safari de iOS sin perder el desplazamiento de la página, con eventos táctiles propios.</li>
+          <li>Separar la lógica de negocio de la interfaz: el rediseño completo de diciembre apenas tocó las reglas.</li>
         </ul>
       </section>
 
       <section class="pd-section pd-section--wide" id="galeria" aria-labelledby="galeria-title">
         <h2 id="galeria-title">Galería</h2>
-        <p>Capturas de la app en producción con la cuenta de demostración. Pulsa una para ampliarla.</p>
+        <p>Capturas de la app con datos de ejemplo. Pulsa una para ampliarla.</p>
         <div class="gallery gallery--phone">
           <figure>
-            <img src="../../assets/img/midia/hoy.webp" alt="Hoy — Actividad en curso, siguiente y progreso del día" loading="lazy" width="780" height="1688">
+            <img src="../../assets/img/midia/hoy.webp" alt="Hoy — Tira de la semana, actividad en curso y siguiente" loading="lazy" width="780" height="1688">
             <figcaption>Hoy</figcaption>
           </figure>
           <figure>
@@ -211,23 +220,23 @@
             <figcaption>Editar actividad</figcaption>
           </figure>
           <figure>
-            <img src="../../assets/img/midia/semana.webp" alt="Semana — Progreso semanal y franja de cada día por categorías" loading="lazy" width="780" height="1688">
+            <img src="../../assets/img/midia/semana.webp" alt="Semana — Tareas hechas por día, lo que queda hoy y próximos eventos" loading="lazy" width="780" height="1688">
             <figcaption>Semana</figcaption>
           </figure>
           <figure>
-            <img src="../../assets/img/midia/planificar.webp" alt="Planificar — Asistente dominical para generar la semana siguiente" loading="lazy" width="780" height="1688">
+            <img src="../../assets/img/midia/planificar.webp" alt="Planificar — Revisión de cada día en el asistente dominical" loading="lazy" width="780" height="1688">
             <figcaption>Planificación dominical</figcaption>
           </figure>
           <figure>
-            <img src="../../assets/img/midia/dia.webp" alt="Día concreto — Ajustar horarios y añadir eventos" loading="lazy" width="780" height="1688">
-            <figcaption>Día concreto</figcaption>
-          </figure>
-          <figure>
-            <img src="../../assets/img/midia/rutina.webp" alt="Rutina base — Plantilla de cada día de la semana" loading="lazy" width="780" height="1688">
+            <img src="../../assets/img/midia/rutina.webp" alt="Rutina — Tareas y horas por categoría de cada día de la semana" loading="lazy" width="780" height="1688">
             <figcaption>Rutina base</figcaption>
           </figure>
           <figure>
-            <img src="../../assets/img/midia/ajustes.webp" alt="Ajustes — Notificaciones, recordatorio de planificación y categorías" loading="lazy" width="780" height="1688">
+            <img src="../../assets/img/midia/categorias.webp" alt="Categorías — Reparto de las horas de la semana y orden arrastrando" loading="lazy" width="780" height="1688">
+            <figcaption>Categorías</figcaption>
+          </figure>
+          <figure>
+            <img src="../../assets/img/midia/ajustes.webp" alt="Ajustes — Cuenta, avisos, recordatorio de planificación y categorías" loading="lazy" width="780" height="1688">
             <figcaption>Ajustes</figcaption>
           </figure>
         </div>

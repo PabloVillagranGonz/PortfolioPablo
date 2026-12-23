@@ -39,7 +39,7 @@ Pizarra digital en tiempo real (tabla, Kanban, calendario, por técnico), notifi
 
 ### 📅 [Mi Día](projects/midia/midia.html)
 App de **rutina diaria** con planificación dominical, en uso diario como PWA instalable ([demo](https://mi-dia-app-seven.vercel.app)).
-Vista «ahora y después», rutina base por día, eventos que recortan la rutina, avisos Web Push, sincronización con Google Calendar y modo sin conexión.
+Vista «ahora y después», rutina base por día, tareas que se arrastran, eventos que recortan la rutina, avisos Web Push, sincronización con Google Calendar y modo sin conexión.
 > TypeScript · React Native (Expo) · Supabase · PostgreSQL · Jest
 
 ### 🎓 [PentaNet](projects/pentaNet/pentaNet.html)

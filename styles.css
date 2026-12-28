@@ -848,6 +848,7 @@ html, body { overflow-x: clip; } /* el marquee sale del contenedor sin crear scr
 .pj-more:hover { text-decoration-color: currentColor; }
 .pj-more svg { transition: transform .25s ease; }
 .pj-more:hover svg { transform: translateX(3px); }
+.pj-note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
 
 @media (max-width: 860px) {
   .pj-list { gap: 64px; }

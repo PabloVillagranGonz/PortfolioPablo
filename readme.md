@@ -33,7 +33,7 @@ Desarrollador full-stack con base en **Java y Spring Boot** y experiencia profes
 ## 🚀 Proyectos destacados
 
 ### 🦷 [Laboral](projects/laboral/laboral.html)
-Proyecto propio: sistema **full-stack** de gestión de pedidos para laboratorios dentales.
+Proyecto propio: sistema **full-stack** de gestión de pedidos para laboratorios dentales ([demo](https://laboral-demo.vercel.app)).
 Pizarra digital en tiempo real (tabla, Kanban, calendario, por técnico), notificaciones automáticas vía WebSocket y control de acceso por roles.
 > Angular · Spring Boot · MySQL · JWT · WebSocket
 
